@@ -1,12 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Bola : MonoBehaviour
 {
 
     public bool isGameStarted = false;
     [SerializeField] public float velocidadBola = 10.0f;
+    Vector3 ultimaPosicion = Vector3.zero;
+    Vector3 direccion = Vector3.zero;
+    Rigidbody rigidbody;
+    private ControlBordes control;
+    public UnityEvent BolaDestruida;
+
+    private void Awake()
+    {
+        control = GetComponent<ControlBordes>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,11 +25,45 @@ public class Bola : MonoBehaviour
         posicionInicial.y += 3;
         this.transform.position = posicionInicial;
         this.transform.SetParent(GameObject.FindGameObjectWithTag("Jugador").transform);
+        rigidbody = this.gameObject.GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (control.salioAbajo) 
+        {
+            BolaDestruida.Invoke();
+            Destroy(gameObject);
+        }
+        if (control.salioArriba) 
+        {
+            direccion = transform.position - ultimaPosicion;
+            Debug.Log("La bola toco el borde superior");
+            direccion.y *= -1;
+            direccion = direccion.normalized;
+            rigidbody.linearVelocity = velocidadBola * direccion;
+            control.salioArriba = false;
+        }
+        if (control.salioDerecha)
+        {
+            direccion = transform.position - ultimaPosicion;
+            Debug.Log("La bola toco el borde derecho");
+            direccion.x *= -1;
+            direccion = direccion.normalized;
+            rigidbody.linearVelocity = velocidadBola * direccion;
+            control.salioDerecha = false;
+        }
+        if (control.salioIzquierda)
+        {
+            direccion = transform.position - ultimaPosicion;
+            Debug.Log("La bola toco el borde izquierdo");
+            direccion.x *= -1;
+            direccion = direccion.normalized;
+            rigidbody.linearVelocity = velocidadBola * direccion;
+            control.salioIzquierda = false;
+        }
+
         if (Input.GetKey(KeyCode.Space)|| Input.GetButton("Submit")) 
         {
             if (!isGameStarted) 
@@ -28,5 +73,10 @@ public class Bola : MonoBehaviour
                 GetComponent<Rigidbody>().linearVelocity = velocidadBola * Vector3.up; 
             }
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (direccion != Vector3.zero) direccion = Vector3.zero;
     }
 }
