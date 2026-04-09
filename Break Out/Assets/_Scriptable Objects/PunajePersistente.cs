@@ -14,12 +14,24 @@ public abstract class PunajePersistente : ScriptableObject
         file.Close();
     }
 
-    public virtual void Cargar(string nombreArchivo = null) 
+    public virtual void Cargar(string nombreArchivo = null)
     {
-        var bf = new BinaryFormatter();
-        var archivo = File.Open(ObtenerRuta(nombreArchivo), FileMode.Open);
-        JsonUtility.FromJsonOverwrite((string)bf.Deserialize(archivo), this);
-        archivo.Close();
+        var ruta = ObtenerRuta(nombreArchivo);
+
+
+        if (File.Exists(ruta))
+        {
+            var bf = new BinaryFormatter();
+            var archivo = File.Open(ruta, FileMode.Open);
+            try
+            {
+                JsonUtility.FromJsonOverwrite((string)bf.Deserialize(archivo), this);
+            }
+            finally
+            {
+                archivo.Close();
+            }
+        }
     }
 
     public string ObtenerRuta(string nombreArchivo = null) 

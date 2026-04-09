@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bola
   isGameStarted: 0
-  velocidadBola: 20
+  opciones: {fileID: 11400000, guid: 490833f3d271b834fb94b667a4cd2e3a, type: 2}
   BolaDestruida:
     m_PersistentCalls:
       m_Calls:

@@ -23,7 +23,7 @@ public class Jugador : MonoBehaviour
         {
             Vector3 direccion = collision.contacts[0].point - transform.position;
             direccion = direccion.normalized;
-            collision.rigidbody.linearVelocity = collision.gameObject.GetComponent<Bola>().velocidadBola * direccion;
+            collision.rigidbody.linearVelocity = collision.gameObject.GetComponent<Bola>().opciones.velocidadBola * direccion;
         }
     }
     // Update is called once per frame

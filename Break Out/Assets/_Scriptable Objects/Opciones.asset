@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d17ebd057fb11db4aba8ad74a858a616, type: 3}
   m_Name: Opciones
   m_EditorClassIdentifier: Assembly-CSharp::Opciones
-  velocidadBola: 30
+  velocidadBola: 68.236916
   NivelDificultad: 0

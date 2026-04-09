@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e25c7bacf97382449a0ef41fd1c8c2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bloque_Madera
+  opciones: {fileID: 11400000, guid: 490833f3d271b834fb94b667a4cd2e3a, type: 2}
   resistencia: 1
   AumentarPuntaje:
     m_PersistentCalls:

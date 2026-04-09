@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f99a76a64a40847849ac856132783c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bloque_Piedra
+  opciones: {fileID: 11400000, guid: 490833f3d271b834fb94b667a4cd2e3a, type: 2}
   resistencia: 1
   AumentarPuntaje:
     m_PersistentCalls:

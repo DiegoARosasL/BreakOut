@@ -13,6 +13,13 @@ public class DropDownDificultad : MonoBehaviour
     private void Start()
     {
         dificultad = GetComponent<TMP_Dropdown>();
-        dificultad.onValueChanged.AddListener(delegate { opciones.CambiarDificultad(dificultad.value); });
+
+        if (dificultad != null && opciones != null)
+        {
+         
+            dificultad.value = (int)opciones.NivelDificultad;
+            dificultad.RefreshShownValue();
+        }
+            dificultad.onValueChanged.AddListener(delegate { opciones.CambiarDificultad(dificultad.value); });
     }
 }
