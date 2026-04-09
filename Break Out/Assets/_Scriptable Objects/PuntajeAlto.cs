@@ -6,5 +6,5 @@ using UnityEngine;
 public class PuntajeAlto : PunajePersistente
 {
     public int puntaje = 0;
-    public int puntajeAlto = 10000;
+    public int puntajeAlto = 0;
 }

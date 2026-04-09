@@ -3,9 +3,10 @@ using UnityEngine;
 public class Bloque_Madera : Bloque
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void Start()
     {
-        resistencia = 3;
+        base.Start();
+        resistencia += 1;
     }
 
     public override void RebotarBola(Collision collision)

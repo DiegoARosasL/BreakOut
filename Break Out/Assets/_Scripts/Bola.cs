@@ -7,7 +7,7 @@ public class Bola : MonoBehaviour
 {
 
     public bool isGameStarted = false;
-    [SerializeField] public float velocidadBola = 10.0f;
+    public Opciones opciones;
     Vector3 ultimaPosicion = Vector3.zero;
     Vector3 direccion = Vector3.zero;
     Rigidbody rigidbody;
@@ -42,7 +42,7 @@ public class Bola : MonoBehaviour
             Debug.Log("La bola toco el borde superior");
             direccion.y *= -1;
             direccion = direccion.normalized;
-            rigidbody.linearVelocity = velocidadBola * direccion;
+            rigidbody.linearVelocity = opciones.velocidadBola * direccion;
             control.salioArriba = false;
         }
         if (control.salioDerecha)
@@ -51,7 +51,7 @@ public class Bola : MonoBehaviour
             Debug.Log("La bola toco el borde derecho");
             direccion.x *= -1;
             direccion = direccion.normalized;
-            rigidbody.linearVelocity = velocidadBola * direccion;
+            rigidbody.linearVelocity = opciones.velocidadBola * direccion;
             control.salioDerecha = false;
         }
         if (control.salioIzquierda)
@@ -60,7 +60,7 @@ public class Bola : MonoBehaviour
             Debug.Log("La bola toco el borde izquierdo");
             direccion.x *= -1;
             direccion = direccion.normalized;
-            rigidbody.linearVelocity = velocidadBola * direccion;
+            rigidbody.linearVelocity = opciones.velocidadBola * direccion;
             control.salioIzquierda = false;
         }
 
@@ -70,7 +70,7 @@ public class Bola : MonoBehaviour
             {
                 isGameStarted = true;
                 this.transform.SetParent(null);
-                GetComponent<Rigidbody>().linearVelocity = velocidadBola * Vector3.up; 
+                GetComponent<Rigidbody>().linearVelocity = opciones.velocidadBola * Vector3.up; 
             }
         }
     }

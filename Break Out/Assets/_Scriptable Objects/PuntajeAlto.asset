@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9da5478a6ea7e6941867c5ba86fc13fc, type: 3}
   m_Name: PuntajeAlto
   m_EditorClassIdentifier: Assembly-CSharp::PuntajeAlto
+  puntaje: 0
+  puntajeAlto: 0
